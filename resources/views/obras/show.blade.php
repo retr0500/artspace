@@ -24,7 +24,7 @@
                 </small>
             </p>
             <p><strong>Artista:</strong> {{ $obra->user->name ?? 'Artista independiente' }}</p>
-            <p><strong>Categoría / Filtro:</strong> {{ $obra->tecnica }} | <strong>Dimensiones:</strong> {{ $obra->dimensiones ?? 'No especificadas' }}</p>
+            <p><strong>Categoría / Filtro:</strong> {{ $obra->category->nombre ?? 'Sin categoría' }} | <strong>Dimensiones:</strong> {{ $obra->dimensiones ?? 'No especificadas' }}</p>
             <p>{{ $obra->descripcion }}</p>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
                 @auth

@@ -1,7 +1,11 @@
+name: artspace
+
 services:
   app:
-    build: .
-    container_name: artspace_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: artspace-app
     ports:
       - "8000:80"
     environment:
@@ -18,23 +22,23 @@ services:
     depends_on:
       - db
     networks:
-      - artspace_net
+      - artspace-net
 
   db:
     image: mysql:8.0
-    container_name: artspace_db
+    container_name: artspace-db
     environment:
       MYSQL_DATABASE: artspace_db
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
     ports:
       - "3307:3306"
     volumes:
-      - db_data:/var/lib/mysql
+      - artspace-db-data:/var/lib/mysql
     networks:
-      - artspace_net
+      - artspace-net
 
 volumes:
-  db_data:
+  artspace-db-data:
 
 networks:
-  artspace_net:
+  artspace-net:

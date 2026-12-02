@@ -87,7 +87,7 @@ class FavoritesPageRenderer {
                     <div class="card-body">
                         <div>
                             <h3 class="card-title"><a href="/obra/${obra.id}">${obra.titulo}</a></h3>
-                            <p>${obra.tecnica} &bull; <small>${obra.user ? obra.user.name : 'Artista'}</small></p>
+                            <p>${obra.category ? obra.category.nombre : 'Sin categoría'} &bull; <small>${obra.user ? obra.user.name : 'Artista'}</small></p>
                         </div>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem">
                             <span class="price-tag">${Number(obra.precio).toFixed(2)} €</span>

@@ -36,10 +36,10 @@
 
     <form method="GET" action="{{ route('home') }}" class="filter-bar">
         <input type="text" name="buscar" class="form-control" placeholder="Buscar obra por título..." value="{{ request('buscar') }}">
-        <select name="tecnica" class="form-control">
+        <select name="category_id" class="form-control">
             <option value="">Todos los filtros</option>
             @foreach($categorias as $cat)
-                <option value="{{ $cat->nombre }}" {{ request('tecnica') == $cat->nombre ? 'selected' : '' }}>{{ $cat->nombre }}</option>
+                <option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>{{ $cat->nombre }}</option>
             @endforeach
         </select>
         <select name="orden" class="form-control">
@@ -72,7 +72,7 @@
                         <h3 class="card-title" style="margin-top:0.45rem">
                             <a href="{{ route('obras.show', $obra->id) }}">{{ $obra->titulo }}</a>
                         </h3>
-                        <p>{{ $obra->tecnica }} &bull; <small>{{ $obra->user->name ?? 'Artista' }}</small></p>
+                        <p>{{ $obra->category->nombre ?? 'Sin categoría' }} &bull; <small>{{ $obra->user->name ?? 'Artista' }}</small></p>
                     </div>
 
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; gap:0.5rem; flex-wrap:wrap;">

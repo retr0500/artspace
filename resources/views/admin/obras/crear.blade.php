@@ -12,14 +12,14 @@
                 <div class="form-group"><label>Descripción</label><textarea name="descripcion" rows="4" class="form-control" required></textarea></div>
                 <div class="form-group">
                     <label>Categoría / Filtro</label>
-                    <select name="tecnica" class="form-control" required>
+                    <select name="category_id" class="form-control" required>
                         @foreach($categorias as $cat)
-                            <option value="{{ $cat->nombre }}">{{ $cat->nombre }}</option>
+                            <option value="{{ $cat->id }}">{{ $cat->nombre }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="form-group"><label>Dimensiones / Duración</label><input type="text" name="dimensiones" class="form-control" placeholder="Ej. 100x80 cm o 01:30 min"></div>
-                <div class="form-group"><label>Precio (€)</label><input type="number" step="0.01" name="precio" class="form-control" required></div>
+                <div class="form-group"><label>Precio (€)</label><input type="number" step="0.01" min="0" max="999999.99" name="precio" class="form-control" required></div>
                 <div class="form-group"><label>Archivo (Imagen JPG/PNG/WEBP o Vídeo MP4/WEBM)</label><input type="file" name="archivo" class="form-control" accept="image/*,video/mp4,video/webm,video/quicktime"></div>
                 <div class="form-group">
                     <label>Etiqueta "Nuevo" (duración en horas reales; 0 = desactivada)</label>

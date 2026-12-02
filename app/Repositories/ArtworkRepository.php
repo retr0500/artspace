@@ -10,14 +10,14 @@ class ArtworkRepository
 {
     public function getFilteredPaginated(array $filters, int $perPage = 6): LengthAwarePaginator
     {
-        $query = Artwork::with('user');
+        $query = Artwork::with(['user', 'category']);
 
         if (!empty($filters['buscar'])) {
             $query->where('titulo', 'like', '%' . $filters['buscar'] . '%');
         }
 
-        if (!empty($filters['tecnica'])) {
-            $query->where('tecnica', $filters['tecnica']);
+        if (!empty($filters['category_id'])) {
+            $query->where('category_id', $filters['category_id']);
         }
 
         $orden = $filters['orden'] ?? 'recientes';
@@ -32,14 +32,9 @@ class ArtworkRepository
         return $query->paginate($perPage)->withQueryString();
     }
 
-    public function getDistinctTechniques()
-    {
-        return Artwork::select('tecnica')->distinct()->pluck('tecnica');
-    }
-
     public function getAllForApi(?string $buscar = null): Collection
     {
-        $query = Artwork::with('user:id,name');
+        $query = Artwork::with(['user:id,name', 'category:id,nombre']);
 
         if (!empty($buscar)) {
             $query->where('titulo', 'like', '%' . $buscar . '%');
@@ -50,6 +45,6 @@ class ArtworkRepository
 
     public function findWithAuthor(int $id): ?Artwork
     {
-        return Artwork::with('user:id,name')->find($id);
+        return Artwork::with(['user:id,name', 'category:id,nombre'])->find($id);
     }
 }

@@ -17,7 +17,7 @@ class ArtworkController extends Controller
     public function index(Request $request)
     {
         $obras = $this->artworkRepository->getFilteredPaginated(
-            $request->only(['buscar', 'tecnica', 'orden']),
+            $request->only(['buscar', 'category_id', 'orden']),
             6
         );
         $categorias = Category::orderBy('id')->get();
@@ -27,7 +27,7 @@ class ArtworkController extends Controller
 
     public function show($id, CurrencyApiService $currencyService)
     {
-        $obra = Artwork::with('user')->findOrFail($id);
+        $obra = Artwork::with(['user', 'category'])->findOrFail($id);
         $divisas = $currencyService->convertFromEur((float) $obra->precio);
 
         return view('obras.show', compact('obra', 'divisas'));

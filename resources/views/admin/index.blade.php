@@ -17,13 +17,13 @@
     <div class="table-responsive">
         <table>
             <thead>
-                <tr><th>Título</th><th>Técnica</th><th>Precio</th><th>Acciones</th></tr>
+                <tr><th>Título</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr>
             </thead>
             <tbody>
                 @foreach($obras as $obra)
                 <tr>
                     <td>{{ $obra->titulo }}</td>
-                    <td>{{ $obra->tecnica }}</td>
+                    <td>{{ $obra->category->nombre ?? 'Sin categoría' }}</td>
                     <td>{{ number_format($obra->precio, 2) }} €</td>
                     <td style="display:flex; gap:0.5rem;">
                         <a href="{{ route('admin.obras.edit', $obra) }}" class="btn btn-outline">Editar</a>

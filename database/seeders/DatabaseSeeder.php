@@ -13,9 +13,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Imagen', 'Cuadro', 'Vídeo'] as $cat) {
-            Category::firstOrCreate(['nombre' => $cat]);
-        }
+        $catImagen = Category::firstOrCreate(['nombre' => 'Imagen']);
+        $catCuadro = Category::firstOrCreate(['nombre' => 'Cuadro']);
+        Category::firstOrCreate(['nombre' => 'Vídeo']);
 
         foreach (SiteSetting::getAllAsArray() as $key => $value) {
             SiteSetting::updateOrCreate(['key' => $key], ['value' => $value]);
@@ -39,9 +39,9 @@ class DatabaseSeeder extends Seeder
 
         Artwork::create([
             'user_id' => $admin->id,
+            'category_id' => $catCuadro->id,
             'titulo' => 'Horizonte Atlántico',
             'descripcion' => 'Obra inspirada en la costa gallega con texturas densas y luz natural.',
-            'tecnica' => 'Cuadro',
             'dimensiones' => '100x80 cm',
             'precio' => 480.00,
             'tipo_archivo' => 'imagen',
@@ -51,9 +51,9 @@ class DatabaseSeeder extends Seeder
 
         Artwork::create([
             'user_id' => $admin->id,
+            'category_id' => $catImagen->id,
             'titulo' => 'Geometría Urbana',
             'descripcion' => 'Composición fotográfica y digital de líneas arquitectónicas.',
-            'tecnica' => 'Imagen',
             'dimensiones' => '90x90 cm',
             'precio' => 350.00,
             'tipo_archivo' => 'imagen',

@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class ArtworkAdminController extends Controller
 {
@@ -23,7 +24,7 @@ class ArtworkAdminController extends Controller
     public function index()
     {
         $this->ensureAdmin();
-        $obras = Artwork::where('user_id', Auth::id())->latest()->get();
+        $obras = Artwork::with('category')->where('user_id', Auth::id())->latest()->get();
         $mensajesCount = Message::whereNull('respuesta')->count();
         $categorias = Category::orderBy('id')->get();
         return view('admin.index', compact('obras', 'mensajesCount', 'categorias'));
@@ -45,13 +46,17 @@ class ArtworkAdminController extends Controller
             'hero_title' => 'required|string|max:120',
             'hero_subtitle' => 'required|string|max:255',
             'footer_text' => 'required|string|max:255',
-            'color_primary' => 'required|string|max:20',
-            'color_secondary' => 'required|string|max:20',
-            'color_bg' => 'required|string|max:20',
+            'color_primary' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'color_secondary' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'color_bg' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'logo' => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('logo')) {
+            $oldLogo = SiteSetting::where('key', 'logo_path')->value('value');
+            if ($oldLogo) {
+                Storage::disk('public')->delete($oldLogo);
+            }
             $path = $request->file('logo')->store('branding', 'public');
             SiteSetting::updateOrCreate(['key' => 'logo_path'], ['value' => $path]);
         }
@@ -96,9 +101,9 @@ class ArtworkAdminController extends Controller
         $data = $request->validate([
             'titulo' => 'required|string|max:150',
             'descripcion' => 'required|string',
-            'tecnica' => 'required|string|max:100',
+            'category_id' => 'required|exists:categories,id',
             'dimensiones' => 'nullable|string|max:50',
-            'precio' => 'required|numeric|min:0',
+            'precio' => 'required|numeric|min:0|max:999999.99',
             'archivo' => 'nullable|file|mimes:jpg,jpeg,png,webp,gif,mp4,webm,mov|max:20480',
             'nuevo_horas' => 'nullable|integer|min:0|max:720',
         ]);
@@ -137,15 +142,18 @@ class ArtworkAdminController extends Controller
         $data = $request->validate([
             'titulo' => 'required|string|max:150',
             'descripcion' => 'required|string',
-            'tecnica' => 'required|string|max:100',
+            'category_id' => 'required|exists:categories,id',
             'dimensiones' => 'nullable|string|max:50',
-            'precio' => 'required|numeric|min:0',
+            'precio' => 'required|numeric|min:0|max:999999.99',
             'archivo' => 'nullable|file|mimes:jpg,jpeg,png,webp,gif,mp4,webm,mov|max:20480',
             'accion_nuevo' => 'nullable|string',
             'horas_personalizadas' => 'nullable|integer|min:1|max:720',
         ]);
 
         if ($request->hasFile('archivo')) {
+            if ($artwork->imagen) {
+                Storage::disk('public')->delete($artwork->imagen);
+            }
             $file = $request->file('archivo');
             $ext = strtolower($file->getClientOriginalExtension());
             $data['tipo_archivo'] = in_array($ext, ['mp4', 'webm', 'mov']) ? 'video' : 'imagen';
@@ -172,6 +180,11 @@ class ArtworkAdminController extends Controller
     {
         $this->ensureAdmin();
         abort_if($artwork->user_id !== Auth::id(), 403);
+
+        if ($artwork->imagen) {
+            Storage::disk('public')->delete($artwork->imagen);
+        }
+
         $artwork->delete();
         return back()->with('success', 'Obra eliminada.');
     }
