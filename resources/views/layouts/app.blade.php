@@ -7,6 +7,11 @@
         <meta name="robots" content="noai, noimageai">
     @endif
     <title>@yield('title', $siteSettings['site_title'] . ' - Galería de Arte')</title>
+    @if(!empty($siteSettings['logo_path']))
+        <link rel="icon" href="{{ asset('storage/' . $siteSettings['logo_path']) }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' fill='%231e293b'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E">
+    @endif
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
